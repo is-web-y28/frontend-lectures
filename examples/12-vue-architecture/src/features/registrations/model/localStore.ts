@@ -1,6 +1,6 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
-import { initialRows, totalIn } from './localModel'
+import { initialRows, isSeatCountValid, totalIn } from './localModel'
 import type { Draft } from './localModel'
 
 export const useLocalRegistrationsStore = defineStore('local-registrations', () => {
@@ -12,7 +12,7 @@ export const useLocalRegistrationsStore = defineStore('local-registrations', () 
     const rows = rowsByEventId.value[eventId]
     const name = draft.name.trim()
     const { count } = draft
-    if (!Array.isArray(rows) || !name || !Number.isInteger(count) || count < 1 || count > 5) return
+    if (!Array.isArray(rows) || !name || !isSeatCountValid(count)) return
     const id = nextId.value++
     rows.push({ id, name, count })
   }

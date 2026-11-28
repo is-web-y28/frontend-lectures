@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { isSeatCountValid } from '../model/localModel'
 import type { Draft } from '../model/localModel'
 
 const emit = defineEmits<{ submit: [draft: Draft] }>()
@@ -9,8 +10,7 @@ const id = useId()
 const nameInput = useTemplateRef('nameInput')
 const name = ref('')
 const count = ref<number | string>(1)
-const valid = computed(() => name.value.trim() && typeof count.value === 'number'
-  && Number.isInteger(count.value) && count.value >= 1 && count.value <= 5)
+const valid = computed(() => name.value.trim() && isSeatCountValid(count.value))
 
 async function submit() {
   if (!valid.value || typeof count.value !== 'number') return

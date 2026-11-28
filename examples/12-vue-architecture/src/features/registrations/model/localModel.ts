@@ -2,6 +2,13 @@ export type Draft = { name: string; count: number }
 export type LocalRegistration = Draft & { id: number }
 export type RowsByEventId = Record<string, LocalRegistration[]>
 
+export function isSeatCountValid(count: unknown): count is number {
+  return typeof count === 'number'
+    && Number.isInteger(count)
+    && count >= 1
+    && count <= 5
+}
+
 export function initialRows(): RowsByEventId {
   return {
     'frontend-meetup': [
