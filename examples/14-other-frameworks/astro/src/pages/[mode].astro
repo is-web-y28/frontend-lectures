@@ -1,0 +1,43 @@
+---
+import FavoriteButton from '../components/FavoriteButton.vue'
+
+export function getStaticPaths() {
+  return ['plain', 'load', 'visible'].map(mode => ({ params: { mode } }))
+}
+
+const { mode } = Astro.params
+---
+<html lang="ru">
+  <head>
+    <title>Frontend Meetup · Расписание</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+  </head>
+  <body>
+    <main>
+      <h1>Frontend Meetup</h1>
+      <p>Открытая встреча о разработке веб-интерфейсов.</p>
+      <a href="#program">К программе</a>
+      {mode === 'plain' && <FavoriteButton />}
+      {mode === 'load' && <FavoriteButton client:load />}
+      <section id="program" class:list={{ 'long-program': mode === 'visible' }}>
+        <h2>Программа</h2>
+        <ol>
+          <li>11:00 · Доступные формы и ошибки</li>
+          <li>12:00 · Маршруты и состояния интерфейса</li>
+          <li>13:00 · Вопросы и обсуждение</li>
+        </ol>
+      </section>
+      {mode === 'visible' && <FavoriteButton client:visible />}
+    </main>
+  </body>
+</html>
+
+<style>
+  body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; color: #202945; background: #f7f8fc; }
+  main { max-width: 46rem; margin-inline: auto; padding: 2rem 1rem; }
+  a { margin-inline-end: 0.7rem; color: #31468a; }
+  section { margin-block: 1.5rem; }
+  .long-program { min-height: 100vh; }
+  :global(:focus-visible) { outline: 3px solid #923315; outline-offset: 3px; }
+</style>

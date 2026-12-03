@@ -1,0 +1,50 @@
+{
+  "name": "frontend-meetup-framework-comparison",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check": "vue-tsc --noEmit",
+    "build": "npm run check && vite build",
+    "dev:astro": "astro dev --root ./astro",
+    "build:astro": "astro build --root ./astro",
+    "preview:astro": "astro preview --root ./astro",
+    "test:components": "vitest run --environment happy-dom testing/registration-component.test.tsx"
+  },
+  "dependencies": {
+    "@angular/common": "21.2.27",
+    "@angular/compiler": "21.2.27",
+    "@angular/core": "21.2.27",
+    "@angular/platform-browser": "21.2.27",
+    "@mantine/core": "8.3.18",
+    "@mantine/hooks": "8.3.18",
+    "i18next": "27.0.1",
+    "react": "19.2.5",
+    "react-dom": "19.2.5",
+    "react-i18next": "18.0.3",
+    "react-router": "7.18.7",
+    "rxjs": "7.8.2",
+    "solid-js": "1.9.9",
+    "svelte": "5.60.0",
+    "vue": "^3.5.43",
+    "vue-i18n": "11.4.22",
+    "vue-router": "^5.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/vue": "6.0.1",
+    "@sveltejs/vite-plugin-svelte": "7.3.2",
+    "@testing-library/react": "16.3.3",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.2",
+    "@vitejs/plugin-vue": "^6.0.9",
+    "@vue/test-utils": "2.6.0",
+    "astro": "6.1.10",
+    "happy-dom": "21.0.4",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.2",
+    "vite-plugin-solid": "2.11.17",
+    "vitest": "5.1.2",
+    "vue-tsc": "^3.0.0"
+  }
+}

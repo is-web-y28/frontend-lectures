@@ -1,7 +1,7 @@
 {
   "name": "is-web-y28-frontend-lectures",
   "private": true,
-  "workspaces": ["examples/08-tooling-typescript", "examples/09-vue-reactivity", "examples/11-vue-components", "examples/12-vue-architecture"],
+  "workspaces": ["examples/08-tooling-typescript", "examples/09-vue-reactivity", "examples/11-vue-components", "examples/12-vue-architecture", "examples/14-other-frameworks"],
   "scripts": {
  "dev:01": "slidev slides/01-web-html.md --open",
  "dev:02": "slidev slides/02-css-basics.md --open",
@@ -23,6 +23,10 @@
  "dev:13": "slidev slides/13-testing-quality.md --open",
  "prebuild:13": "npm run build:architecture-example",
  "build:13": "slidev build slides/13-testing-quality.md --out dist/13-testing-quality --without-notes",
+ "dev:frameworks-astro": "npm run dev:astro --workspace examples/14-other-frameworks --",
+ "dev:frameworks-example": "npm run dev --workspace examples/14-other-frameworks --",
+ "test:frameworks-example": "node examples/14-other-frameworks/testing/meetup.mjs",
+ "build:frameworks-example": "node scripts/build-frameworks-example.mjs",
  "dev:architecture-example": "npm run dev --workspace examples/12-vue-architecture --",
  "check:architecture-example": "npm run check --workspace examples/12-vue-architecture",
  "build:architecture-example": "node scripts/build-architecture-example.mjs",

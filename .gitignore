@@ -5,3 +5,5 @@ dist/
 slides/public/examples/08-tooling-typescript/
 examples/08-tooling-typescript/.env*.local
 slides/public/examples/12-vue-architecture/
+slides/public/examples/14-other-frameworks/
+examples/14-other-frameworks/astro/.astro/
