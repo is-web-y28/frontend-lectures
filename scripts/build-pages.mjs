@@ -13,7 +13,7 @@ if (!values.base?.startsWith('/') || values.base.startsWith('//') || /[?#]/.test
 }
 
 // public/ must contain compiled JavaScript before any deck copies its assets.
-for (const script of ['build-typescript-examples.mjs', 'build-architecture-example.mjs']) {
+for (const script of ['build-typescript-examples.mjs', 'build-architecture-example.mjs', 'build-frameworks-example.mjs']) {
   const examples = spawnSync(process.execPath, [`scripts/${script}`], { stdio: 'inherit' })
   if (examples.error) throw examples.error
   if (examples.status !== 0) process.exit(examples.status ?? 1)
