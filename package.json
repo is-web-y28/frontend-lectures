@@ -27,6 +27,8 @@
  "dev:14": "slidev slides/14-other-frameworks.md --open",
  "prebuild:14": "npm run build:frameworks-example",
  "build:14": "slidev build slides/14-other-frameworks.md --out dist/14-other-frameworks --without-notes",
+ "dev:15": "slidev slides/15-rendering-nuxt.md --open",
+ "build:15": "slidev build slides/15-rendering-nuxt.md --out dist/15-rendering-nuxt --without-notes",
  "dev:frameworks-astro": "npm run dev:astro --workspace examples/14-other-frameworks --",
  "dev:frameworks-example": "npm run dev --workspace examples/14-other-frameworks --",
  "test:frameworks-example": "node examples/14-other-frameworks/testing/meetup.mjs",

@@ -76,3 +76,8 @@
 [data-variant='soft'] .slidev-layout .shiki span {
   color: var(--shiki-light) !important;
 }
+
+/* Align the event markers with Tahta's timeline rule above the labels. */
+.meetup-render-timeline .tl-dot {
+  top: -1.6rem;
+}
