@@ -1,0 +1,6 @@
+.nuxt*/
+.output/
+next/.next*/
+next/out/
+/dist
+next/AGENTS.md

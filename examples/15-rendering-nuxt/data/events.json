@@ -1,0 +1,4 @@
+{
+  "frontend-meetup": { "title": "Frontend Meetup", "room": 201, "description": "Программа встречи о веб-разработке" },
+  "vue-meetup": { "title": "Vue Meetup", "room": 402, "description": "Вечер докладов о Vue" }
+}
